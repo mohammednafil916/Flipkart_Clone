@@ -99,11 +99,34 @@ class ProductPage extends StatelessWidget {
         backgroundColor: Colors.blue,
         title: Text(
           "Products",
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: Icon(Icons.search, color: Colors.white, size: 28),
+          ),
+          Stack(
+            children: [
+              IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.shopping_cart, color: Colors.white, size: 28),
+              ),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Colors.red,
+                  child: Text(
+                    "3",
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
 
       body: ListView.builder(
@@ -117,8 +140,7 @@ class ProductPage extends StatelessWidget {
               padding: EdgeInsets.all(10),
               child: Row(
                 children: [
-
-//---------------- LEFT IMAGE ----------------
+                  //---------------- LEFT IMAGE ----------------
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Image.asset(
@@ -131,7 +153,7 @@ class ProductPage extends StatelessWidget {
 
                   SizedBox(width: 10),
 
-//---------------- RIGHT CONTENT ----------------
+                  //---------------- RIGHT CONTENT ----------------
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,9 +201,3 @@ class ProductPage extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-

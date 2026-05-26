@@ -35,6 +35,28 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+        actions: [
+          Stack(
+            children: [
+              IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.shopping_cart, color: Colors.white, size: 28),
+              ),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Colors.red,
+                  child: Text(
+                    "3",
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -61,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-//------------------ BANNER ---------------------
+              //------------------ BANNER ---------------------
               Container(
                 height: 200,
                 width: double.infinity,
@@ -91,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-//------------------------CATEGORIES-------------------------
+              //------------------------CATEGORIES-------------------------
               Container(
                 height: 100,
                 width: double.infinity,
@@ -157,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-//--------------------------- PRODUCTS -------------------------
+              //--------------------------- PRODUCTS -------------------------
               Container(
                 margin: EdgeInsets.all(10),
 
