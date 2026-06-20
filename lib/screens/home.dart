@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
 class HomeScreen extends StatefulWidget {
   final String username;
@@ -10,47 +11,191 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _currentPage = 0;
+
+  final List<String> banners = [
+    "assets/images/Banner-image.png",
+    "assets/images/Banner-image2.png",
+    "assets/images/Banner-image3.png",
+  ];
+
+  Widget categoryItem(IconData icon, String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: 30,
+            backgroundColor: Colors.blue.shade50,
+            child: Icon(icon, color: const Color(0xff2874F0), size: 30),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget productCard(String image, String name, String price, String rating) {
+    return Card(
+      elevation: 5,
+      shadowColor: Colors.black12,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(15),
+                  ),
+                  child: Image.asset(
+                    image,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      "20% OFF",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+
+                const SizedBox(height: 5),
+
+                Row(
+                  children: [
+                    Text(
+                      price,
+                      style: const TextStyle(
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const Spacer(),
+
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.green,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            rating,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          const Icon(Icons.star, size: 12, color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xffF1F3F6),
+
       appBar: AppBar(
-        backgroundColor: Colors.blue,
+        backgroundColor: const Color(0xff2874F0),
+        elevation: 0,
 
         title: Row(
           children: [
-            Image.asset(
-              "assets/images/flipkart-logo-icon.png",
-              height: 30,
-              width: 30,
-            ),
+            Image.asset("assets/images/flipkart-logo-icon.png", height: 30),
 
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
 
-            Text(
+            const Text(
               "Flipkart",
               style: TextStyle(
-                fontWeight: FontWeight.bold,
                 color: Colors.white,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],
         ),
+
         actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none, color: Colors.white),
+          ),
+
           Stack(
             children: [
               IconButton(
                 onPressed: () {},
-                icon: Icon(Icons.shopping_cart, color: Colors.white, size: 28),
+                icon: const Icon(Icons.shopping_cart, color: Colors.white),
               ),
+
               Positioned(
-                right: 0,
-                top: 0,
-                child: CircleAvatar(
-                  radius: 10,
-                  backgroundColor: Colors.red,
-                  child: Text(
+                right: 6,
+                top: 6,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(
+                    color: Colors.red,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Text(
                     "3",
-                    style: TextStyle(color: Colors.white, fontSize: 12),
+                    style: TextStyle(color: Colors.white, fontSize: 10),
                   ),
                 ),
               ),
@@ -58,285 +203,207 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // SEARCH BAR
-              Container(
-                height: 50,
-                margin: EdgeInsets.all(10),
 
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(5),
-
-                  border: Border.all(color: Colors.black, width: 2),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xff2874F0), Color(0xff4A90E2)],
                 ),
-
-                child: TextField(
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    hintText: "Search for products, brands and more",
-                    prefixIcon: Icon(Icons.search),
-                  ),
-                ),
+                borderRadius: BorderRadius.circular(15),
               ),
-
-              //------------------ BANNER ---------------------
-              Container(
-                height: 200,
-                width: double.infinity,
-                margin: EdgeInsets.all(10),
-
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(255, 222, 215, 215),
-                ),
-
-                child: PageView(
-                  children: [
-                    Image.asset(
-                      "assets/images/Banner-image.png",
-                      fit: BoxFit.cover,
-                    ),
-
-                    Image.asset(
-                      "assets/images/Banner-image2.png",
-                      fit: BoxFit.cover,
-                    ),
-
-                    Image.asset(
-                      "assets/images/Banner-image3.png",
-                      fit: BoxFit.cover,
-                    ),
-                  ],
-                ),
-              ),
-
-              //------------------------CATEGORIES-------------------------
-              Container(
-                height: 100,
-                width: double.infinity,
-                margin: EdgeInsets.all(10),
-
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-
-                  children: [
-                    Column(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CircleAvatar(
-                          radius: 30,
-                          child: Icon(Icons.mobile_friendly),
+                        Text(
+                          "Hello ${widget.username}",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-
-                        SizedBox(height: 5),
-
-                        Text("Mobiles"),
+                        const SizedBox(height: 5),
+                        const Text(
+                          "Explore today's best offers",
+                          style: TextStyle(color: Colors.white70),
+                        ),
                       ],
                     ),
-
-                    Column(
-                      children: [
-                        CircleAvatar(radius: 30, child: Icon(Icons.laptop)),
-
-                        SizedBox(height: 5),
-
-                        Text("Laptop"),
-                      ],
-                    ),
-
-                    Column(
-                      children: [
-                        CircleAvatar(radius: 30, child: Icon(Icons.watch)),
-
-                        SizedBox(height: 5),
-
-                        Text("Watch"),
-                      ],
-                    ),
-
-                    Column(
-                      children: [
-                        CircleAvatar(radius: 30, child: Icon(Icons.tv)),
-
-                        SizedBox(height: 5),
-
-                        Text("TV"),
-                      ],
-                    ),
-
-                    Column(
-                      children: [
-                        CircleAvatar(radius: 30, child: Icon(Icons.headphones)),
-
-                        SizedBox(height: 5),
-
-                        Text("Audio"),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
-              //--------------------------- PRODUCTS -------------------------
-              Container(
-                margin: EdgeInsets.all(10),
-
-                child: GridView(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 0.8,
                   ),
 
-                  children: [
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/iPhone 15.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
+                  const CircleAvatar(
+                    radius: 28,
+                    backgroundColor: Colors.white,
+                    child: Icon(Icons.person, color: Color(0xff2874F0)),
+                  ),
+                ],
+              ),
+            ),
 
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "iPhone 15",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/ASUS ROG Strix G15.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "ASUS ROG Strix G15",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/Casio Watch.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "Casio Watch",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/Sony Headphone.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "Sony Headphone",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/Samsung Tv.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "Samsung TV",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Card(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              "assets/images/washing machine.jpg",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-
-                          Padding(
-                            padding: EdgeInsets.all(8),
-
-                            child: Text(
-                              "Washing Machine",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              height: 50,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: const [
+                  BoxShadow(color: Colors.black12, blurRadius: 5),
+                ],
+              ),
+              child: const TextField(
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  hintText: "Search for products, brands and more",
+                  prefixIcon: Icon(Icons.search),
                 ),
               ),
-            ],
-          ),
+            ),
+
+            const SizedBox(height: 15),
+
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              height: 180,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: CarouselSlider(
+                options: CarouselOptions(
+                  height: 180,
+                  autoPlay: true,
+                  autoPlayInterval: const Duration(seconds: 3),
+                  autoPlayAnimationDuration: const Duration(milliseconds: 800),
+                  viewportFraction: 1,
+                  enlargeCenterPage: false,
+
+                  onPageChanged: (index, reason) {
+                    setState(() {
+                      _currentPage = index;
+                    });
+                  },
+                ),
+                items: banners.map((image) {
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                banners.length,
+                (index) => AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: _currentPage == index ? 24 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: _currentPage == index
+                        ? const Color(0xff2874F0)
+                        : Colors.grey.shade400,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            SizedBox(
+              height: 100,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  categoryItem(Icons.phone_android, "Mobiles"),
+                  categoryItem(Icons.laptop, "Laptop"),
+                  categoryItem(Icons.watch, "Watch"),
+                  categoryItem(Icons.tv, "TV"),
+                  categoryItem(Icons.headphones, "Audio"),
+                  categoryItem(Icons.kitchen, "Appliances"),
+                ],
+              ),
+            ),
+
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              child: Row(
+                children: [
+                  Text(
+                    "Top Deals For You",
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.72,
+                children: [
+                  productCard(
+                    "assets/images/iPhone 15.jpg",
+                    "iPhone 15",
+                    "₹69,999",
+                    "4.8",
+                  ),
+                  productCard(
+                    "assets/images/ASUS ROG Strix G15.jpg",
+                    "ASUS ROG",
+                    "₹84,999",
+                    "4.6",
+                  ),
+                  productCard(
+                    "assets/images/Casio Watch.jpg",
+                    "Casio Watch",
+                    "₹3,999",
+                    "4.5",
+                  ),
+                  productCard(
+                    "assets/images/Sony Headphone.jpg",
+                    "Sony Headphone",
+                    "₹1,999",
+                    "4.4",
+                  ),
+                  productCard(
+                    "assets/images/Samsung Tv.jpg",
+                    "Samsung TV",
+                    "₹49,999",
+                    "4.7",
+                  ),
+                  productCard(
+                    "assets/images/washing machine.jpg",
+                    "Washing Machine",
+                    "₹24,999",
+                    "4.3",
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

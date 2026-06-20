@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'navigation.dart';
-import 'signup.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -10,145 +11,218 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final TextEditingController usernameController = TextEditingController();
 
-  final TextEditingController usernameController =
-      TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
-  final TextEditingController passwordController =
-      TextEditingController();
+  bool isPasswordVisible = false;
 
-  void login() {
-
+  void login() async {
     String username = usernameController.text.trim();
     String password = passwordController.text.trim();
 
-    if (username.isEmpty || password.isEmpty) {
-
+    if (username != "admin" || password != "1234") {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Enter username and password"),
+          content: Text("Invalid Username or Password"),
+          backgroundColor: Colors.red,
         ),
       );
-
       return;
     }
 
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setBool("isLoggedIn", true);
+    await prefs.setString("username", username);
+
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) =>
-            Navigation(username: username),
+      MaterialPageRoute(builder: (context) => Navigation(username: username)),
+    );
+  }
+
+  Widget customTextField({
+    required TextEditingController controller,
+    required String hint,
+    required IconData icon,
+    bool isPassword = false,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: TextField(
+        controller: controller,
+        obscureText: isPassword ? !isPasswordVisible : false,
+        decoration: InputDecoration(
+          border: InputBorder.none,
+          hintText: hint,
+          contentPadding: const EdgeInsets.symmetric(vertical: 18),
+          prefixIcon: Icon(icon, color: const Color(0xff2874F0)),
+          suffixIcon: isPassword
+              ? IconButton(
+                  onPressed: () {
+                    setState(() {
+                      isPasswordVisible = !isPasswordVisible;
+                    });
+                  },
+                  icon: Icon(
+                    isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                  ),
+                )
+              : null,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      backgroundColor: const Color(0xFF2874F0),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff2874F0), Color(0xff0A4DBF)],
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: Column(
+                children: [
+                  const SizedBox(height: 50),
 
-      body: SafeArea(
-        child: SingleChildScrollView(
-
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-
-            child: Column(
-              children: [
-
-                const SizedBox(height: 30),
-
-                Image.asset(
-                  "assets/images/flipkart-logo-icon.png",
-                  height: 80,
-                ),
-
-                const SizedBox(height: 10),
-
-                const Text(
-                  "Welcome Back",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                Container(
-                  padding: const EdgeInsets.all(20),
-
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 10,
-                        offset: Offset(0, 5),
-                      )
-                    ],
+                  Image.asset(
+                    "assets/images/flipkart-logo-icon.png",
+                    height: 90,
                   ),
 
-                  child: Column(
-                    children: [
+                  const SizedBox(height: 20),
 
-                      TextField(
-                        controller: usernameController,
+                  const Text(
+                    "Welcome Back",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
 
-                        decoration: const InputDecoration(
-                          hintText: "Username",
-                          prefixIcon: Icon(Icons.person),
+                  const SizedBox(height: 8),
+
+                  const Text(
+                    "Login to continue shopping",
+                    style: TextStyle(color: Colors.white70, fontSize: 15),
+                  ),
+
+                  const SizedBox(height: 50),
+
+                  Container(
+                    padding: const EdgeInsets.all(25),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 15,
+                          offset: Offset(0, 6),
                         ),
-                      ),
-
-                      const SizedBox(height: 15),
-
-                      TextField(
-                        controller: passwordController,
-                        obscureText: true,
-
-                        decoration: const InputDecoration(
-                          hintText: "Password",
-                          prefixIcon: Icon(Icons.lock),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        customTextField(
+                          controller: usernameController,
+                          hint: "Username",
+                          icon: Icons.person,
                         ),
-                      ),
 
-                      const SizedBox(height: 25),
+                        const SizedBox(height: 20),
 
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-
-                        child: ElevatedButton(
-                          onPressed: login,
-                          child: const Text("LOGIN"),
+                        customTextField(
+                          controller: passwordController,
+                          hint: "Password",
+                          icon: Icons.lock,
+                          isPassword: true,
                         ),
-                      ),
 
-                      TextButton(
-                        onPressed: () {
+                        const SizedBox(height: 10),
 
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const SignupPage(),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {},
+                            child: const Text(
+                              "Forgot Password?",
+                              style: TextStyle(color: Color(0xff2874F0)),
                             ),
-                          );
-                        },
-
-                        child: const Text(
-                          "Create New Account",
+                          ),
                         ),
-                      ),
-                    ],
+
+                        const SizedBox(height: 10),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: 55,
+                          child: ElevatedButton(
+                            onPressed: login,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xff2874F0),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                            ),
+                            child: const Text(
+                              "LOGIN",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text("Don't have an account?"),
+                            TextButton(
+                              onPressed: () {},
+                              child: const Text(
+                                "Sign Up",
+                                style: TextStyle(
+                                  color: Color(0xff2874F0),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+
+                  const SizedBox(height: 40),
+
+                  const Text(
+                    "Flipkart Clone App",
+                    style: TextStyle(color: Colors.white70),
+                  ),
+
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
         ),
